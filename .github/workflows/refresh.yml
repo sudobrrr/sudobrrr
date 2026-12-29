@@ -6,10 +6,6 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths-ignore:
-      - 'assets/**'
-      - 'site/**'
-      - 'README.md'
 
 permissions:
   contents: write
