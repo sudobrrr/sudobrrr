@@ -1,20 +1,7 @@
 {
   "login": "sudobrrr",
   "name": "Flexinggg",
-  "generated_at": "2026-12-29T20:00:00Z",
-  "stats": {
-    "year": 2026,
-    "contributions": 1074,
-    "contributions_this_year": 107,
-    "repos": 93,
-    "original_repos": 73,
-    "prs": 40,
-    "merged": 16,
-    "upstream_merged": 4,
-    "open": 18,
-    "issues": 5,
-    "commits": 540
-  },
+  "avatar_url": "https://avatars.githubusercontent.com/u/39546736?u=b9a718a6ef15e2c4d17751828953573dfaf64c8e&v=4",
   "years": [
     [
       "2018",
@@ -50,8 +37,29 @@
     ],
     [
       "2026",
-      107
+      113
     ]
+  ],
+  "stats": {
+    "year": 2026,
+    "contributions": 1080,
+    "contributions_this_year": 113,
+    "repos": 93,
+    "original_repos": 73,
+    "prs": 40,
+    "merged": 16,
+    "upstream_merged": 4,
+    "open": 18,
+    "issues": 5,
+    "commits": 548
+  },
+  "orgs": [
+    "raspberrypi",
+    "cbitosc",
+    "i-am-bee",
+    "NeuralNexusAIML",
+    "sgl-project",
+    "vllm-project"
   ],
   "pinned": [
     {
@@ -77,14 +85,18 @@
       "lang": "C",
       "note": "C · 4 merged upstream",
       "url": "https://github.com/raspberrypi/linux",
-      "desc": "Linux kernel source tree",
+      "desc": "Kernel source tree for Raspberry Pi-provided kernel builds. Issues unrelated to the linux kernel should be posted on the community forum at https://forums.raspberrypi.com/",
       "merged_prs": [
         7875,
         7886,
         7891,
         7892
       ],
-      "open_pr": null
+      "open_pr": {
+        "number": 7895,
+        "url": "https://github.com/raspberrypi/linux/pull/7895",
+        "title": "wifi: brcmfmac: fix shared IRQ flags in fwsignal locking"
+      }
     },
     {
       "repo": "vllm-project/vllm",
@@ -104,7 +116,7 @@
       "lang": "Python",
       "note": "Python · open PR",
       "url": "https://github.com/sgl-project/sglang",
-      "desc": "SGLang is a fast serving framework for large language models and vision language models.",
+      "desc": "SGLang is a high-performance serving framework for large language models and multimodal models.",
       "merged_prs": [],
       "open_pr": {
         "number": 59627,
@@ -112,12 +124,6 @@
         "title": "[Fix] attention: Fall back to triton when flashinfer is configured for unsupported head_dim"
       }
     }
-  ],
-  "orgs": [
-    "raspberrypi",
-    "vllm-project",
-    "sgl-project",
-    "i-am-bee"
   ],
   "stack": [
     {
@@ -152,6 +158,7 @@
       ]
     }
   ],
+  "generated_at": "2026-12-29T16:16:00Z",
   "portrait": {
     "cols": 128,
     "rows": 65
