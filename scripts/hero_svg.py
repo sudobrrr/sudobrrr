@@ -101,7 +101,7 @@ def build(theme, data, grid):
     # ---------------------------------------------------------------- header
     s.append(tx('PROOF / SYSTEMS BUILDER', 28, 34, 9.2, 'm fm ls14'))
     s.append(tx(login, 26, 89, 60, 's fi wmk', weight='700'))
-    s.append(tx('PUBLIC GITHUB / SNAPSHOT ' + snap, 932, 36, 8.8, 'm fm ls13', anchor='end'))
+    s.append(tx('LIVE FROM GITHUB / REFRESHED DAILY', 932, 36, 8.8, 'm fm ls13', anchor='end'))
     s.append(tx('Kernel patches. C/C++ systems. Renderers. Applied ML.', 932, 61, 10.6, 's fi', weight='500', anchor='end'))
     s.append(rule(28, 932, 100))
 
