@@ -9,11 +9,24 @@
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const fmt = n => Number(n || 0).toLocaleString('en-US');
   const COLS = 128, ROWS = 65;
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches || new URLSearchParams(location.search).has('still');
+  const QP = new URLSearchParams(location.search);
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches || QP.has('still');
+  const DBG_T = QP.has('t') ? parseFloat(QP.get('t')) : null;
 
   const cv = $('#cv'), ctx = cv.getContext('2d');
   const wrap = document.querySelector('.canvas-wrap');
   const S = { motion: !reduced, q: null, prep: null, base: null, swap: null, revealStart: 0, pointerX: null, glitchUntil: 0, glitchSeed: 0, nextGlitch: 0 };
+
+  // falling binary streams drawn over the portrait
+  const RAIN = (() => {
+    const out = []; let seed = 0x9e3779b9;
+    const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+    for (let i = 0; i < 18; i++) out.push({
+      col: Math.floor(rnd() * COLS), speed: 8 + rnd() * 16, offset: rnd() * 160,
+      len: 5 + Math.floor(rnd() * 10), seed: Math.floor(rnd() * 1e9)
+    });
+    return out;
+  })();
 
   /* ------------------------------------------------------- image processing */
   function gaussian(src, w, h, sigma) {
@@ -136,11 +149,31 @@
     }
   }
 
+  function drawRain(at, cwd, chd) {
+    const px = Math.max(5, Math.round(chd * 0.9));
+    ctx.font = '400 ' + px + 'px ' + MONO;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    const span = ROWS + 16;
+    for (const s of RAIN) {
+      const head = Math.floor(((at / 1000) * s.speed + s.offset) % span) - s.len;
+      for (let k = 0; k < s.len; k++) {
+        const r = head - k;
+        if (r < 0 || r >= ROWS) continue;
+        const fade = k === 0 ? 1 : Math.max(0, 1 - k / s.len) * 0.85;
+        ctx.globalAlpha = fade;
+        ctx.fillStyle = k === 0 ? '#ffffff' : (k < 3 ? '#dcd8cf' : '#9a958c');
+        const ch = ((s.seed + r * 7 + Math.floor(at / 140 + k)) % 2) ? '0' : '1';
+        ctx.fillText(ch, (s.col + 0.5) * cwd, (r + 0.5) * chd + chd * 0.04);
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+
   function drawFrame(now) {
     if (!S.base) return;
     const W = cv.width, H = cv.height, cwd = W / COLS, chd = H / ROWS;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
-    const elapsed = (now - S.revealStart) / 1000;
+    const at = now - S.revealStart, elapsed = at / 1000;
     if (elapsed < 1.5) {
       // diagonal column cascade
       ctx.fillStyle = '#0b0b0a'; ctx.fillRect(0, 0, W, H);
@@ -155,16 +188,16 @@
         if (p < 1) {
           const fr = Math.min(ROWS - 1, Math.floor(p * ROWS));
           ctx.fillStyle = '#ffffff';
-          ctx.fillText(((c * 7 + fr * 13 + Math.floor(now / 80)) % 2) ? '0' : '1', (c + 0.5) * cwd, (fr + 0.5) * chd + chd * 0.04);
+          ctx.fillText(((c * 7 + fr * 13 + Math.floor(at / 80)) % 2) ? '0' : '1', (c + 0.5) * cwd, (fr + 0.5) * chd + chd * 0.04);
         }
       }
     } else {
       drawStatic();
       // diagonal shimmer: the swapped layer clipped behind a rotated slit
-      const bw = Math.max(60, W * 0.13);
+      const bw = Math.max(70, W * 0.15);
       let bx;
-      if (S.pointerX !== null) bx = S.pointerX;
-      else { const range = W + bw * 2; bx = ((now * 0.055) % range) - bw; }
+      if (S.pointerX !== null && DBG_T === null) bx = S.pointerX;
+      else { const range = W + bw * 2; bx = ((at * 0.115) % range) - bw; }
       const cx = W / 2, cy = H / 2;
       ctx.save();
       ctx.translate(cx, cy); ctx.rotate(20 * Math.PI / 180);
@@ -172,6 +205,8 @@
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.drawImage(S.swap, 0, 0);
       ctx.restore();
+      // falling binary rain over the face
+      drawRain(at, cwd, chd);
     }
     if (S.glitchUntil > now) drawGlitch(now);
   }
@@ -188,7 +223,7 @@
     if (S.revealStart && now - S.revealStart > 1700 && now >= S.nextGlitch) {
       S.glitchSeed = (Math.random() * 1e9) | 0;
       S.glitchUntil = now + 220;
-      S.nextGlitch = now + 5200 + Math.random() * 3800;
+      S.nextGlitch = now + 3600 + Math.random() * 2800;
     }
     drawFrame(now);
     kick();
@@ -219,8 +254,16 @@
     if (!S.prep) return;
     S.q = floydSteinberg(downsample(S.prep));
     layout();
-    S.revealStart = performance.now();
-    S.nextGlitch = performance.now() + 4800;
+    const now = performance.now();
+    S.revealStart = now;
+    S.nextGlitch = now + 3600;
+    if (DBG_T !== null) {
+      // debug: paint a single deterministic frame at DBG_T seconds and stop
+      S.motion = false;
+      S.revealStart = now - DBG_T * 1000;
+      drawFrame(now);
+      return;
+    }
     if (S.motion) kick(); else drawStatic();
   }
 

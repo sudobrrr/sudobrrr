@@ -13,6 +13,7 @@ Local preview:  python scripts/refresh_profile.py --fixture-data data.json --ava
 from __future__ import annotations
 
 import argparse
+import html
 import io
 import json
 import os
@@ -45,8 +46,8 @@ STACK = [
 ]
 
 PIN_LONG = {
-    'sudobrrr/ForgeDB': '`C` — storage-engine prototype: 4 KB pages, fixed 40-byte records, slotted free list for deletes. One fixed schema; no query language, indexes or transactions.',
-    'sudobrrr/shaders': '`GLSL` — small original sky-shader study (90 lines). An experiment, not a shaderpack.',
+    'sudobrrr/ForgeDB': '<code>C</code> — storage-engine prototype: 4 KB pages, fixed 40-byte records, slotted free list for deletes. One fixed schema; no query language, indexes or transactions.',
+    'sudobrrr/shaders': '<code>GLSL</code> — small original sky-shader study (90 lines). An experiment, not a shaderpack.',
 }
 
 
@@ -309,13 +310,17 @@ def fetch_live(login, token):
     return out
 
 
-# --------------------------------------------------------------------- README
+# --------------------------------------------------------------------- README (HTML tags only)
+def h_esc(s):
+    return html.escape(str(s), quote=True)
+
+
 def md_links_for(p):
     name = p['repo']
     if name == 'raspberrypi/linux':
         link = 'https://github.com/raspberrypi/linux/pulls?q=is%3Apr+author%3Asudobrrr'
         merged = p.get('merged_prs') or []
-        refs = ' '.join('[#%d](https://github.com/raspberrypi/linux/pull/%d)' % (n, n) for n in merged)
+        refs = ', '.join('<a href="https://github.com/raspberrypi/linux/pull/%d">#%d</a>' % (n, n) for n in merged)
         return link, refs
     if p.get('open_pr'):
         return p['open_pr']['url'], ''
@@ -323,7 +328,7 @@ def md_links_for(p):
 
 
 def readme_pinned(data):
-    lines = []
+    items = []
     for p in data.get('pinned', [])[:5]:
         name = p['repo']
         url, refs = md_links_for(p)
@@ -333,35 +338,49 @@ def readme_pinned(data):
             body = PIN_LONG[name]
         elif name == 'raspberrypi/linux':
             mn = len(p.get('merged_prs') or [])
-            body = '`C` — %d merged upstream patches%s; more open there.' % (mn, (' (' + refs + ')') if refs else '')
+            body = '<code>C</code> — %d merged upstream patches%s; more open there.' % (mn, (' (' + refs + ')') if refs else '')
         elif p.get('open_pr'):
             title = re.sub(r'\s+', ' ', p['open_pr'].get('title', '')).strip()
-            body = '`%s` — open PR [#%s](%s)%s.' % (lang or 'code', p['open_pr']['number'], p['open_pr']['url'],
-                                                   (': ' + title) if title else '')
+            body = '<code>%s</code> — open PR <a href="%s">#%s</a>%s.' % (
+                h_esc(lang or 'code'), h_esc(p['open_pr']['url']), h_esc(p['open_pr']['number']),
+                (': ' + h_esc(title)) if title else '')
         else:
             desc = (p.get('desc') or '').strip()
-            body = ('`%s` — %s' % (lang, desc)) if (lang and desc) else (desc or ('`%s`' % lang if lang else 'repository'))
-        lines.append('- **[%s](%s)** %s' % (disp, url, body))
-    return '\n'.join(lines)
+            body = ('<code>%s</code> — %s' % (h_esc(lang), h_esc(desc))) if (lang and desc) else (h_esc(desc) or ('<code>%s</code>' % h_esc(lang) if lang else 'repository'))
+        items.append('<li><a href="%s"><strong>%s</strong></a> %s</li>' % (h_esc(url), h_esc(disp), body))
+    return '<ul>\n' + '\n'.join(items) + '\n</ul>'
 
 
 def readme_orgs(data):
-    parts = ['[@%s](https://github.com/%s)' % (o, o) for o in data.get('orgs', [])]
-    return (' · '.join(parts) + ' — organisations where I have opened pull requests.') if parts else '—'
+    parts = ['<a href="https://github.com/%s">@%s</a>' % (h_esc(o), h_esc(o)) for o in data.get('orgs', [])]
+    return ('<p>' + ' · '.join(parts) + ' — organisations where I have opened pull requests.</p>') if parts else '<p>—</p>'
 
 
 def readme_stats(data):
     st = data.get('stats', {})
-    snap = hero_svg.date_label(data.get('generated_at', ''))
-    line1 = ('**%s** contributions · **%s** public commits · **%s** PRs raised (**%s** merged, **%s** upstream in '
-             '`raspberrypi/linux`) · **%s** issues · **%s** public repos (**%s** original)') % (
+    line1 = ('<p><strong>%s</strong> contributions · <strong>%s</strong> public commits · <strong>%s</strong> PRs raised '
+             '(<strong>%s</strong> merged, <strong>%s</strong> upstream in <code>raspberrypi/linux</code>) · '
+             '<strong>%s</strong> issues · <strong>%s</strong> public repos (<strong>%s</strong> original)</p>') % (
         hero_svg.fmt_int(st.get('contributions', 0)), hero_svg.fmt_int(st.get('commits', 0)),
         st.get('prs', 0), st.get('merged', 0), st.get('upstream_merged', 0), st.get('issues', 0),
         st.get('repos', 0), st.get('original_repos', 0))
-    line2 = ('<sub>Auto-refreshed by GitHub Actions; last refresh %s (UTC). Contributions = GitHub contribution graph, '
+    line2 = ('<p><sub>Auto-refreshed daily by GitHub Actions. Contributions = GitHub contribution graph, '
              'public (commits, PRs, issues, reviews). Commits = unique commits from GitHub commit search, deduped '
-             'across forks; default branches only. Open PRs are described by status below rather than by count.</sub>') % snap
-    return line1 + '\n\n' + line2
+             'across forks; default branches only. Open PRs are described by status below rather than by count.</sub></p>')
+    return line1 + '\n' + line2
+
+
+def readme_stack(data):
+    login = data.get('login', 'sudobrrr')
+    items = []
+    for row in data.get('stack', []):
+        links = []
+        for r in row.get('repos', []):
+            full = r if '/' in r else (login + '/' + r)
+            links.append('<a href="https://github.com/%s">%s</a>' % (h_esc(full), h_esc(r)))
+        label = (row.get('layer') or '').capitalize()
+        items.append('<li><strong>%s</strong> — %s</li>' % (h_esc(label), ' · '.join(links)))
+    return '<ul>\n' + '\n'.join(items) + '\n</ul>'
 
 
 def replace_block(text, name, content):
@@ -452,6 +471,7 @@ def main():
     new_readme = replace_block(readme, 'STATS', readme_stats(data))
     new_readme = replace_block(new_readme, 'PINNED', readme_pinned(data))
     new_readme = replace_block(new_readme, 'ORGS', readme_orgs(data))
+    new_readme = replace_block(new_readme, 'STACK', readme_stack(data))
     if write_if_changed(root / 'README.md', new_readme):
         changed.append('README.md')
     print('refreshed', data.get('generated_at'), '| changed:', ', '.join(changed) if changed else 'nothing')
