@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sudobrrr — live binary ASCII portrait</title>
+<meta name="description" content="sudobrrr's GitHub avatar rendered to a 0/1 ASCII portrait in your browser, beside live GitHub proof.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0b0a'/%3E%3Ctext x='16' y='24' font-family='monospace' font-size='24' font-weight='700' fill='%23f2f0e8' text-anchor='middle'%3E0%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="bar">
+  <div class="brand"><b>sudobrrr</b><span>/</span>LIVE ASCII PORTRAIT</div>
+  <nav class="bar-actions">
+    <button class="btn" id="theme" type="button" aria-label="Toggle colour theme">dark</button>
+    <button class="btn" id="reload" type="button">reload data</button>
+    <a class="btn" href="https://github.com/sudobrrr" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" aria-label="Profile card">
+    <div class="panel">
+      <div class="ptop"><span>FIG. 01 / ASCII PORTRAIT</span><span id="dims">128 × 65 · 0/1</span></div>
+      <div class="canvas-wrap">
+        <canvas id="cv" width="1024" height="1040" role="img" aria-label="Binary 0/1 ASCII portrait of sudobrrr's GitHub avatar, rendered in the browser."></canvas>
+        <div class="scan-hint" id="hint">move the pointer over the portrait</div>
+      </div>
+      <div class="controls" role="group" aria-label="Portrait controls">
+        <div class="grp"><span class="lab">SIZE</span>
+          <button type="button" data-size="96x49">96×49</button>
+          <button type="button" data-size="128x65" class="on" aria-pressed="true">128×65</button>
+          <button type="button" data-size="160x82">160×82</button>
+        </div>
+        <div class="grp"><span class="lab">DITHER</span>
+          <button type="button" data-dither="fs" class="on" aria-pressed="true">Floyd–Steinberg</button>
+          <button type="button" data-dither="atkinson">Atkinson</button>
+          <button type="button" data-dither="bayer">Ordered</button>
+          <button type="button" data-dither="threshold">Threshold</button>
+        </div>
+        <div class="grp"><span class="lab">MOTION</span>
+          <button type="button" id="motion" class="on" aria-pressed="true">shimmer on</button>
+          <button type="button" id="glitch">glitch</button>
+        </div>
+      </div>
+      <div class="legend">
+        <span><b>0</b>light</span><span><b>1</b>mid</span><span><b>·</b>dark</span>
+        <p>grey → unsharp → contrast → grid → error diffusion, all in this tab</p>
+      </div>
+      <div class="pfoot"><span id="status">loading avatar…</span><span>TEXT ONLY</span></div>
+    </div>
+
+    <div class="dossier">
+      <div class="kicker">PUBLIC GITHUB / SNAPSHOT <span id="snap">…</span></div>
+      <div class="who">
+        <h1>sudobrrr</h1>
+        <p>Kernel patches. C/C++ systems. Renderers. Applied ML.</p>
+      </div>
+      <div class="stats" id="stats"></div>
+      <div class="sub" id="subline"></div>
+
+      <div class="sect"><span>CONTRIBUTIONS / <span id="yrange"></span></span><span id="ytot"></span></div>
+      <div class="chart"><div class="bars" id="bars"></div><div class="chart-note" id="chartnote"></div></div>
+
+      <div class="sect"><span>PINNED / <span id="pincount"></span></span><span>LANG · NOTE</span></div>
+      <div class="pins" id="pinned"></div>
+
+      <div class="sect"><span>CONTRIBUTED TO</span><span>via pull requests</span></div>
+      <div class="orgs" id="orgs"></div>
+
+      <div class="sect"><span>STACK</span><span>REPOSITORIES</span></div>
+      <div class="stack" id="stack"></div>
+    </div>
+  </section>
+
+  <section class="notes">
+    <div>
+      <h2>How this page works</h2>
+      <p>The portrait is not an image. Your browser draws the avatar to a canvas, converts it to grey, sharpens it, stretches contrast, samples it to the selected grid and runs error diffusion to decide where each <code>0</code>, <code>1</code> or blank goes. Change the size or algorithm above, click the portrait to glitch it, or move the pointer to steer the shimmer band.</p>
+      <p>The numbers come from <a href="data.json">data.json</a>, regenerated from the GitHub API by <a href="https://github.com/sudobrrr/sudobrrr/blob/main/.github/workflows/refresh.yml" target="_blank" rel="noopener">GitHub Actions</a>. The card on the README is the same data baked into a static SVG, because GitHub strips JavaScript from READMEs.</p>
+    </div>
+    <div>
+      <h2>Sources</h2>
+      <ul>
+        <li>Avatar: <code>avatar.png</code> (the live GitHub avatar, copied by the refresh job).</li>
+        <li>Contributions: GitHub contribution calendar, one query per year.</li>
+        <li>Pinned: GitHub <code>pinnedItems</code> GraphQL field.</li>
+        <li>PRs, issues, commits, repos: GitHub search and REST APIs.</li>
+      </ul>
+      <p class="fine" id="fine"></p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>sudobrrr / live ascii portrait</span>
+  <span><a href="https://github.com/sudobrrr/sudobrrr" target="_blank" rel="noopener">source</a> · <a href="https://github.com/sudobrrr/sudobrrr/actions" target="_blank" rel="noopener">refresh runs</a></span>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
