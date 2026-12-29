@@ -19,6 +19,7 @@ import os
 import re
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
@@ -64,6 +65,25 @@ def http(url, token=None, data=None, method=None, accept='application/vnd.github
         if r.headers.get_content_type() == 'application/json' or url.startswith(API):
             return json.loads(raw.decode('utf-8'))
         return raw
+
+
+def search_get(url, token, tries=3):
+    """GitHub search API is tightly rate-limited (30 req/min authenticated). Retry politely."""
+    for attempt in range(tries):
+        try:
+            return http(url, token)
+        except urllib.error.HTTPError as e:
+            if e.code in (403, 429) and attempt < tries - 1:
+                print('search %d on %s - retrying in 30s' % (e.code, url), file=sys.stderr)
+                time.sleep(30)
+                continue
+            raise
+        except Exception as e:  # noqa: BLE001
+            if attempt < tries - 1:
+                print('search error %s - retrying in 5s' % e, file=sys.stderr)
+                time.sleep(5)
+                continue
+            raise
 
 
 def graphql(token, query, variables=None):
@@ -194,7 +214,7 @@ def fetch_live(login, token):
     # pull requests
     prs = []
     for page in range(1, 11):
-        res = http(API + '/search/issues?q=%s&per_page=100&page=%d' % (
+        res = search_get(API + '/search/issues?q=%s&per_page=100&page=%d' % (
             urllib.parse.quote('author:%s type:pr' % login), page), token)
         prs.extend(res.get('items', []))
         if len(prs) >= res.get('total_count', 0) or len(res.get('items', [])) < 100:
@@ -214,7 +234,7 @@ def fetch_live(login, token):
     out['stats']['open'] = sum(1 for p in pr_items if p['state'] == 'open')
 
     try:
-        iss = http(API + '/search/issues?q=%s&per_page=1' % urllib.parse.quote('author:%s type:issue' % login), token)
+        iss = search_get(API + '/search/issues?q=%s&per_page=1' % urllib.parse.quote('author:%s type:issue' % login), token)
         out['stats']['issues'] = int(iss.get('total_count', 0))
     except Exception as e:  # noqa: BLE001
         print('issues fetch failed:', e)
@@ -223,14 +243,14 @@ def fetch_live(login, token):
     try:
         shas = set()
         for page in range(1, 11):
-            res = http(API + '/search/commits?q=%s&per_page=100&page=%d' % (
+            res = search_get(API + '/search/commits?q=%s&per_page=100&page=%d' % (
                 urllib.parse.quote('author:%s' % login), page), token)
             items = res.get('items', [])
             for it in items:
                 shas.add(it.get('sha'))
             if len(items) < 100 or page * 100 >= res.get('total_count', 0):
                 break
-            time.sleep(2.1)
+            time.sleep(3.2)
         out['stats']['commits'] = len(shas)
     except Exception as e:  # noqa: BLE001
         print('commits fetch failed:', e)
