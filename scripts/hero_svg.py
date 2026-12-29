@@ -99,20 +99,20 @@ def build(theme, data, grid):
     s = []
 
     # ---------------------------------------------------------------- header
-    s.append(tx('PROOF / SYSTEMS BUILDER', 28, 34, 9.2, 'm fm ls14'))
+    s.append(tx('PROOF / SYSTEMS BUILDER', 28, 34, 9.6, 'm fm ls14'))
     s.append(tx(login, 26, 89, 60, 's fi wmk', weight='700'))
-    s.append(tx('LIVE FROM GITHUB / REFRESHED DAILY', 932, 36, 8.8, 'm fm ls13', anchor='end'))
-    s.append(tx('Kernel patches. C/C++ systems. Renderers. Applied ML.', 932, 61, 10.6, 's fi', weight='500', anchor='end'))
+    s.append(tx('LIVE FROM GITHUB / REFRESHED DAILY', 932, 36, 9.2, 'm fm ls13', anchor='end'))
+    s.append(tx('Kernel patches. C/C++ systems. Renderers. Applied ML.', 932, 61, 11.2, 's fi', weight='500', anchor='end'))
     s.append(rule(28, 932, 100))
 
     # ---------------------------------------------------------------- panel
     s.append('<rect x="28" y="116" width="422" height="492" fill="#0b0b0a"/>')
     s.append('<rect x="28.5" y="116.5" width="421" height="491" fill="none" stroke="#ffffff" stroke-opacity=".10" stroke-width="1"/>')
-    s.append(tx('FIG. 01 / ASCII PORTRAIT', 42, 137, 8.4, 'm ls14', extra=' fill="%s"' % PALE_MID))
-    s.append(tx('128 × 65 · 0/1', 436, 137, 8.4, 'm ls12', anchor='end', extra=' fill="%s"' % PALE_MID))
+    s.append(tx('FIG. 01 / ASCII PORTRAIT', 42, 137, 9.0, 'm ls14', extra=' fill="%s"' % PALE_MID))
+    s.append(tx('128 × 65 · 0/1', 436, 137, 9.0, 'm ls12', anchor='end', extra=' fill="%s"' % PALE_MID))
     s.append('<rect x="42" y="566" width="394" height="1" fill="#3a3835" opacity=".8"/>')
-    s.append(tx('FROM @%s AVATAR' % login, 42, 582, 8.0, 'm ls10', extra=' fill="%s"' % PALE_MID))
-    s.append(tx('TEXT ONLY · 8,320 CELLS', 436, 582, 8.0, 'm ls10', anchor='end', extra=' fill="%s"' % PALE_DIM))
+    s.append(tx('FROM @%s AVATAR' % login, 42, 582, 8.6, 'm ls10', extra=' fill="%s"' % PALE_MID))
+    s.append(tx('TEXT ONLY · 8,320 CELLS', 436, 582, 8.6, 'm ls10', anchor='end', extra=' fill="%s"' % PALE_DIM))
     z, o = portrait_layers(grid)
     s.append('<g class="m" font-size="%s" fill="%s" xml:space="preserve">%s</g>' % (f(FS), PALE, z))
     s.append('<g class="m" font-size="%s" fill="%s" xml:space="preserve">%s</g>' % (f(FS), GLYPH_MID, o))
@@ -124,17 +124,17 @@ def build(theme, data, grid):
     labels = ['CONTRIBUTIONS', 'COMMITS', 'PULL REQUESTS', 'PUBLIC REPOS']
     for i, (num, lab) in enumerate(zip(cells, labels)):
         x = RX + i * 116
-        s.append(tx(num, x, 145, 25, 's fi wnum', weight='700'))
-        s.append(tx(lab, x, 159.5, 8.6, 'm fm ls13', weight='600'))
+        s.append(tx(num, x, 145, 27, 's fi wnum', weight='700'))
+        s.append(tx(lab, x, 160.5, 9.2, 'm fm ls13', weight='600'))
     sub = '%s merged · %s merged upstream · %s open · %s issues' % (
         st.get('merged', 0), st.get('upstream_merged', 0), st.get('open', 0), st.get('issues', 0))
-    s.append(tx(sub, RX, 181, 10.2, 'm fm', weight='500'))
+    s.append(tx(sub, RX, 182, 10.8, 'm fm', weight='500'))
     s.append(rule(RX, RR, 191))
 
     # ---------------------------------------------------------------- years
     cy = str(st.get('year', datetime.utcnow().year))
-    s.append(tx('CONTRIBUTIONS / %s—%s' % (years[0][0], years[-1][0]) if years else 'CONTRIBUTIONS', RX, 209, 9.5, 'm fm ls13'))
-    s.append(tx(fmt_int(st.get('contributions', 0)) + ' TOTAL', RR, 209, 9.5, 'm fi ls13', weight='600', anchor='end'))
+    s.append(tx('CONTRIBUTIONS / %s—%s' % (years[0][0], years[-1][0]) if years else 'CONTRIBUTIONS', RX, 209, 10.0, 'm fm ls13'))
+    s.append(tx(fmt_int(st.get('contributions', 0)) + ' TOTAL', RR, 209, 10.0, 'm fi ls13', weight='600', anchor='end'))
     s.append(rule(RX, RX + 155, 259))
     if years:
         n = len(years)
@@ -151,32 +151,32 @@ def build(theme, data, grid):
                 h = max(2.0, v / maxv * 32)
                 s.append('<rect x="%s" y="%s" width="%s" height="%s" class="%s"/>' % (
                     f(x), f(259 - h), f(bw), f(h), 'fi' if i == n - 1 else 'fm'))
-            s.append(tx(short_year(yr), x + bw / 2, 272, 8.2, 'm %s' % ('fi' if i == n - 1 else 'fm'), anchor='middle'))
-        s.append(tx('PEAK / %s — %s' % (peak_y, fmt_int(peak_v)), 654, 227, 9.8, 'm fi', weight='600'))
-        s.append(tx('%s — %s' % (cy, fmt_int(st.get('contributions_this_year', years[-1][1]))), 654, 242, 9.6, 'm fm', weight='500'))
+            s.append(tx(short_year(yr), x + bw / 2, 272, 9.0, 'm %s' % ('fi' if i == n - 1 else 'fm'), anchor='middle'))
+        s.append(tx('PEAK / %s — %s' % (peak_y, fmt_int(peak_v)), 654, 227, 10.2, 'm fi', weight='600'))
+        s.append(tx('%s — %s' % (cy, fmt_int(st.get('contributions_this_year', years[-1][1]))), 654, 242, 10.0, 'm fm', weight='500'))
         head = '%s–%s — %s' % (short_year(years[0][0]), short_year(years[max(0, min(2, n - 1))][0]),
                               fmt_int(sum(v for _, v in years[:3])))
-        s.append(tx(head, 654, 257, 9.6, 'm fm', weight='500'))
+        s.append(tx(head, 654, 257, 10.0, 'm fm', weight='500'))
     s.append(rule(RX, RR, 281))
 
     # ---------------------------------------------------------------- pinned
-    s.append(tx('PINNED / %02d' % len(pinned), RX, 299, 9.5, 'm fm ls13'))
-    s.append(tx('LANG · NOTE', RR, 299, 9.0, 'm fm ls13', anchor='end'))
+    s.append(tx('PINNED / %02d' % len(pinned), RX, 299, 10.0, 'm fm ls13'))
+    s.append(tx('LANG · NOTE', RR, 299, 9.4, 'm fm ls13', anchor='end'))
     for i, p in enumerate(pinned[:5]):
         y = 322 + i * 21
         name = p.get('repo', '')
         owner, _, repo = name.rpartition('/')
         owner = (owner + '/') if owner else ''
-        s.append('<text x="%s" y="%s" font-size="12.5" class="m"><tspan class="fm">%s</tspan><tspan class="fi" font-weight="700">%s</tspan></text>' % (
+        s.append('<text x="%s" y="%s" font-size="13.5" class="m"><tspan class="fm">%s</tspan><tspan class="fi" font-weight="700">%s</tspan></text>' % (
             f(RX), f(y), esc(owner), esc(repo)))
-        s.append(tx(p.get('note', ''), RR, y, 10.2, 'm fm', anchor='end'))
+        s.append(tx(p.get('note', ''), RR, y, 11.0, 'm fm', anchor='end'))
     s.append(rule(RX, RR, 417))
 
     # ---------------------------------------------------------------- orgs
-    s.append(tx('CONTRIBUTED TO', RX, 434, 9.5, 'm fm ls13'))
-    s.append(tx('via pull requests', RR, 434, 9.0, 'm fm ls10', anchor='end'))
+    s.append(tx('CONTRIBUTED TO', RX, 434, 10.0, 'm fm ls13'))
+    s.append(tx('via pull requests', RR, 434, 9.4, 'm fm ls10', anchor='end'))
     if orgs:
-        fs, gap, padL, dot, gapIn, padR, pillH, top = 10.2, 8.0, 9.0, 4.2, 4.2, 9.0, 23, 444
+        fs, gap, padL, dot, gapIn, padR, pillH, top = 10.6, 8.0, 9.0, 4.2, 4.2, 9.0, 23, 444
         fixed = padL + dot + gapIn + padR
         avail = RR - RX
         widest = max(len(o) + 1 for o in orgs)
@@ -201,23 +201,21 @@ def build(theme, data, grid):
     s.append(rule(RX, RR, 480))
 
     # ---------------------------------------------------------------- stack (repo names only)
-    s.append(tx('STACK', RX, 497, 9.5, 'm fm ls13'))
-    s.append(tx('REPOSITORIES', RR, 497, 9.0, 'm fm ls13', anchor='end'))
+    s.append(tx('STACK', RX, 497, 10.0, 'm fm ls13'))
+    s.append(tx('REPOSITORIES', RR, 497, 9.4, 'm fm ls13', anchor='end'))
     for i, row in enumerate(stack[:5]):
         yb = 504 + i * 20 + 13.4 - 0.4
         repos = row.get('repos', [])
-        s.append(tx(row.get('layer', ''), RX, yb, 9.8, 'm fm ls10', weight='600'))
-        s.append(tx(' · '.join(repos), RR, yb, 9.5, 'm fi', anchor='end'))
+        s.append(tx(row.get('layer', ''), RX, yb, 10.2, 'm fm ls10', weight='600'))
+        s.append(tx(' · '.join(repos), RR, yb, 10.4, 'm fi', anchor='end'))
 
     css = '''
-svg{--card:%s;--ink:%s;--mid:%s;--faint:%s}
 .m{font-family:Consolas,"Cascadia Mono","SFMono-Regular",Menlo,"Liberation Mono",monospace}
 .s{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
-.fi{fill:var(--ink)}.fm{fill:var(--mid)}.ff{fill:var(--faint)}.card{fill:var(--card)}.sf{stroke:var(--faint)}
+.fi{fill:%s}.fm{fill:%s}.ff{fill:%s}.card{fill:%s}.sf{stroke:%s}
 .ls10{letter-spacing:.1em}.ls12{letter-spacing:.12em}.ls13{letter-spacing:.13em}.ls14{letter-spacing:.14em}
 .wnum{letter-spacing:-0.8px}.wmk{letter-spacing:-2.8px}
-#p text{white-space:pre}
-''' % (th['card'], th['ink'], th['mid'], th['faint'])
+''' % (th['ink'], th['mid'], th['faint'], th['card'], th['faint'])
     desc = ('Monochrome GitHub proof card: a 128 by 65 binary ASCII portrait of @%s on a dark panel, beside '
             'contributions, commits, pull requests, public repos, yearly contribution bars, pinned repositories, '
             'contributed-to organisations and the stack repositories.' % login)
