@@ -8,7 +8,7 @@
 <p><strong>Systems builder</strong> — kernel patches, C/C++ systems, renderers, applied ML. Working down the stack: upstream Linux → a C storage engine → a C++ audio pipeline → a Fabric renderer mod → applied ML experiments.</p>
 
 <!-- STATS:START -->
-<p><strong>1,074</strong> contributions · <strong>540</strong> public commits · <strong>40</strong> PRs raised (<strong>16</strong> merged, <strong>4</strong> upstream in <code>raspberrypi/linux</code>) · <strong>5</strong> issues · <strong>93</strong> public repos (<strong>73</strong> original)</p>
+<p><strong>1,081</strong> contributions · <strong>549</strong> public commits · <strong>40</strong> PRs raised (<strong>16</strong> merged, <strong>4</strong> upstream in <code>raspberrypi/linux</code>) · <strong>5</strong> issues · <strong>93</strong> public repos (<strong>73</strong> original)</p>
 <p><sub>Auto-refreshed daily by GitHub Actions. Contributions = GitHub contribution graph, public (commits, PRs, issues, reviews). Commits = unique commits from GitHub commit search, deduped across forks; default branches only. Open PRs are described by status below rather than by count.</sub></p>
 <!-- STATS:END -->
 
@@ -27,7 +27,7 @@
 <h3>Contributed to</h3>
 
 <!-- ORGS:START -->
-<p><a href="https://github.com/raspberrypi">@raspberrypi</a> · <a href="https://github.com/vllm-project">@vllm-project</a> · <a href="https://github.com/sgl-project">@sgl-project</a> · <a href="https://github.com/i-am-bee">@i-am-bee</a> — organisations where I have opened pull requests.</p>
+<p><a href="https://github.com/raspberrypi">@raspberrypi</a> · <a href="https://github.com/cbitosc">@cbitosc</a> · <a href="https://github.com/i-am-bee">@i-am-bee</a> · <a href="https://github.com/NeuralNexusAIML">@NeuralNexusAIML</a> · <a href="https://github.com/sgl-project">@sgl-project</a> · <a href="https://github.com/vllm-project">@vllm-project</a> — organisations where I have opened pull requests.</p>
 <!-- ORGS:END -->
 
 <p>Earlier years: <a href="https://github.com/cbitosc">@cbitosc</a> (2022) and <a href="https://github.com/NeuralNexusAIML">@NeuralNexusAIML</a> (2023).</p>
