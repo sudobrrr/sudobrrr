@@ -32,7 +32,9 @@ BANDS = 6
 
 def build_svg(src_path: Path, out_path: Path) -> None:
     img = Image.open(src_path).convert("RGB")
-    img = ImageEnhance.Contrast(img).enhance(1.20)
+    img = ImageEnhance.Color(img).enhance(1.45)
+    img = ImageEnhance.Brightness(img).enhance(1.12)
+    img = ImageEnhance.Contrast(img).enhance(1.18)
     img = ImageEnhance.Sharpness(img).enhance(1.35)
 
     small = img.resize((COLS, ROWS), Image.Resampling.LANCZOS)

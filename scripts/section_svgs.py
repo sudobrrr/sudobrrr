@@ -33,7 +33,7 @@ def fetch_org_logo_b64(org: str) -> str | None:
 
 
 def build_stats_svg(data: dict) -> str:
-    W, H = 560, 381
+    W, H = 560, 373
     PAD = 24
     RW = W - PAD * 2
     login = data.get("login", "sudobrrr")
