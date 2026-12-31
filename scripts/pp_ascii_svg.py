@@ -132,11 +132,6 @@ def build_svg(src_path: Path, out_path: Path) -> None:
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Animated ASCII portrait of sudobrrr">
   <defs>
     <clipPath id="pc"><rect x="{PAD_X}" y="{TOP_BAR}" width="{PORTRAIT_W}" height="{PORTRAIT_H}" rx="6"/></clipPath>
-    <linearGradient id="sg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#5b8cff" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#7aa7ff" stop-opacity=".12"/>
-      <stop offset="100%" stop-color="#5b8cff" stop-opacity="0"/>
-    </linearGradient>
     <linearGradient id="vg" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#0b0b0a" stop-opacity=".35"/>
       <stop offset="12%" stop-color="#0b0b0a" stop-opacity="0"/>
@@ -150,8 +145,6 @@ def build_svg(src_path: Path, out_path: Path) -> None:
     {"".join(color_css)}
     @keyframes wave{{0%,100%{{opacity:.85}}50%{{opacity:1}}}}
     {wave_css}
-    @keyframes scan{{0%{{transform:translateY({TOP_BAR - 44}px)}}100%{{transform:translateY({TOP_BAR + PORTRAIT_H}px)}}}}
-    .scan{{animation:scan 5.4s linear infinite}}
     @keyframes morph{{0%,64%,100%{{opacity:0}}72%,90%{{opacity:1}}}}
     .m1{{animation:morph 2.3s steps(1) 0s infinite}}
     .m2{{animation:morph 2.9s steps(1) .8s infinite}}
@@ -169,7 +162,6 @@ def build_svg(src_path: Path, out_path: Path) -> None:
   <g clip-path="url(#pc)">
     <rect x="{PAD_X}" y="{TOP_BAR}" width="{PORTRAIT_W}" height="{PORTRAIT_H}" fill="#0b0b0a"/>
     <g class="ascii" xml:space="preserve">{band_groups}{morph_svg}</g>
-    <rect class="scan" x="{PAD_X}" y="0" width="{PORTRAIT_W}" height="44" fill="url(#sg)"/>
     <rect x="{PAD_X}" y="{TOP_BAR}" width="{PORTRAIT_W}" height="{PORTRAIT_H}" fill="url(#vg)"/>
   </g>
   <rect x="{PAD_X}" y="{TOP_BAR + PORTRAIT_H + 6}" width="{PORTRAIT_W}" height="1" fill="#1e1e1c"/>
