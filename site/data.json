@@ -37,25 +37,27 @@
     ],
     [
       "2026",
-      115
+      126
     ]
   ],
   "stats": {
     "year": 2026,
-    "contributions": 1082,
-    "contributions_this_year": 115,
-    "repos": 93,
+    "contributions": 1093,
+    "contributions_this_year": 126,
+    "repos": 94,
     "original_repos": 73,
-    "prs": 40,
+    "prs": 49,
     "merged": 16,
     "upstream_merged": 4,
-    "open": 18,
+    "open": 25,
     "issues": 5,
-    "commits": 550
+    "commits": 551
   },
   "orgs": [
     "raspberrypi",
     "cbitosc",
+    "LMCache",
+    "canonical",
     "i-am-bee",
     "NeuralNexusAIML",
     "sgl-project",
@@ -93,22 +95,9 @@
         7892
       ],
       "open_pr": {
-        "number": 7895,
-        "url": "https://github.com/raspberrypi/linux/pull/7895",
-        "title": "wifi: brcmfmac: fix shared IRQ flags in fwsignal locking"
-      }
-    },
-    {
-      "repo": "vllm-project/vllm",
-      "lang": "Python",
-      "note": "Python · open PR",
-      "url": "https://github.com/vllm-project/vllm",
-      "desc": "A high-throughput and memory-efficient inference and serving engine for LLMs",
-      "merged_prs": [],
-      "open_pr": {
-        "number": 75691,
-        "url": "https://github.com/vllm-project/vllm/pull/75691",
-        "title": "[Bugfix][OpenAI] Fix KeyError on malformed tools with named tool_choice"
+        "number": 7922,
+        "url": "https://github.com/raspberrypi/linux/pull/7922",
+        "title": "mmc: bcm2835-mmc: wait for DATA_END before completing DMA reads"
       }
     },
     {
@@ -123,6 +112,24 @@
         "url": "https://github.com/sgl-project/sglang/pull/59627",
         "title": "[Fix] attention: Fall back to triton when flashinfer is configured for unsupported head_dim"
       }
+    },
+    {
+      "repo": "sudobrrr/freiren-elytra-mod",
+      "lang": "Java",
+      "note": "Java · Client-side Fabric mod…",
+      "url": "https://github.com/sudobrrr/freiren-elytra-mod",
+      "desc": "Client-side Fabric mod for Minecraft 26.4.1 that replaces the elytra with a Frieren-style staff: ridden while gliding, held in hand while grounded.",
+      "merged_prs": [],
+      "open_pr": null
+    },
+    {
+      "repo": "sudobrrr/LMCache",
+      "lang": "Python",
+      "note": "Python · LMCache: Supercharge…",
+      "url": "https://github.com/sudobrrr/LMCache",
+      "desc": "LMCache: Supercharge Your LLM with the Fastest KV Cache Layer",
+      "merged_prs": [],
+      "open_pr": null
     }
   ],
   "stack": [
@@ -158,7 +165,7 @@
       ]
     }
   ],
-  "generated_at": "2026-12-30T12:00:18Z",
+  "generated_at": "2026-12-31T08:12:56Z",
   "portrait": {
     "cols": 128,
     "rows": 65
