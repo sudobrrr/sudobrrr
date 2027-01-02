@@ -29,11 +29,11 @@
     ],
     [
       "2024",
-      456
+      446
     ],
     [
       "2025",
-      137
+      135
     ],
     [
       "2026",
@@ -41,21 +41,21 @@
     ],
     [
       "2027",
-      0
+      3
     ]
   ],
   "stats": {
     "year": 2027,
-    "contributions": 1097,
-    "contributions_this_year": 0,
-    "repos": 94,
-    "original_repos": 73,
-    "prs": 49,
+    "contributions": 1088,
+    "contributions_this_year": 3,
+    "repos": 93,
+    "original_repos": 72,
+    "prs": 52,
     "merged": 16,
     "upstream_merged": 4,
-    "open": 25,
+    "open": 27,
     "issues": 5,
-    "commits": 555
+    "commits": 544
   },
   "orgs": [
     "raspberrypi",
@@ -99,9 +99,9 @@
         7892
       ],
       "open_pr": {
-        "number": 7922,
-        "url": "https://github.com/raspberrypi/linux/pull/7922",
-        "title": "mmc: bcm2835-mmc: wait for DATA_END before completing DMA reads"
+        "number": 7934,
+        "url": "https://github.com/raspberrypi/linux/pull/7934",
+        "title": "media: bcm2835-codec: reject STOP while EOS is already queued"
       }
     },
     {
@@ -169,7 +169,7 @@
       ]
     }
   ],
-  "generated_at": "2027-01-01T12:57:53Z",
+  "generated_at": "2027-01-02T11:37:36Z",
   "portrait": {
     "cols": 128,
     "rows": 65
